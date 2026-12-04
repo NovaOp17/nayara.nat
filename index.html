@@ -25,9 +25,13 @@
   .nav.solid{background:rgba(4,9,24,.88);backdrop-filter:blur(12px);border-color:var(--edge)}
   .nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
   .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:600;letter-spacing:.14em;font-size:14px}
-  .brand svg{width:30px;height:30px}
-  .nav nav a{color:var(--mute);text-decoration:none;font-size:15px;margin-left:24px;transition:color .2s}
+  .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+  .nav nav{display:flex;white-space:nowrap}
+  .nav nav a{color:var(--mute);text-decoration:none;font-size:15px;margin-left:24px;padding:6px 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
   .nav nav a:hover{color:#fff}
+  .nav nav a.on{color:#fff;border-color:var(--gold)}
+  .prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),var(--cyan),var(--gold))}
+  @media(max-width:560px){.brand{font-size:12px;letter-spacing:.12em}.nav nav a{margin-left:16px;font-size:14px}}
 
   /* HERO STAGE */
   .stage{position:relative;min-height:100vh;padding:110px 0 90px;display:grid;align-items:center;overflow:hidden;
@@ -45,10 +49,12 @@
   .dots{position:absolute;top:0;left:0;right:0;height:90px;background:radial-gradient(circle,rgba(120,220,255,.9) 1.4px,transparent 2.4px) 0 0/46px 30px;opacity:.5;
     -webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent)}
   .stage-inner{position:relative;text-align:center}
-  .logo-big{display:inline-flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:34px}
-  .logo-big svg{width:78px;height:78px;filter:drop-shadow(0 0 18px rgba(47,123,255,.6))}
-  .logo-big b{font-size:34px;letter-spacing:.12em;font-weight:500;line-height:1}
-  .logo-big small{font-size:12px;letter-spacing:.42em;color:var(--mute)}
+  .badge{display:inline-flex;align-items:center;gap:10px;margin-bottom:34px;padding:9px 20px;border:1px solid var(--gold);border-radius:99px;
+    color:var(--gold-2);font-size:13px;font-weight:500;letter-spacing:.24em;background:rgba(246,185,59,.06);box-shadow:0 0 22px rgba(246,185,59,.18)}
+  .badge i{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+  /* scroll reveal (only when JS runs) */
+  .js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .js .rv.in{opacity:1;transform:none}
 
   .rig{display:grid;grid-template-columns:1fr minmax(0,3.2fr) 1fr;gap:18px;align-items:center;perspective:1200px}
   .side{height:78%;min-height:250px;border-radius:6px;border:2px solid var(--gold);box-shadow:0 0 24px rgba(246,185,59,.45);
@@ -61,7 +67,7 @@
   .screen .art{left:auto;right:0;width:55%;opacity:.95;transition:transform .2s ease-out}
   .screen h1{position:relative;font-size:clamp(30px,5.2vw,58px);font-weight:600;line-height:1.08;letter-spacing:.01em}
   .screen h1::after{content:"";display:block;width:140px;height:2px;margin:16px 0;background:linear-gradient(90deg,var(--green),transparent)}
-  .screen p{position:relative;max-width:30ch;color:#d2def5;font-size:clamp(15px,1.8vw,19px)}
+  .screen p{position:relative;max-width:30ch;text-shadow:0 2px 10px rgba(4,9,24,.9),0 0 2px rgba(4,9,24,.8);color:#d2def5;font-size:clamp(15px,1.8vw,19px)}
   @media(max-width:820px){.rig{grid-template-columns:1fr}.side{display:none}.screen{padding:34px 24px}.screen .art{opacity:.4;width:80%}}
   .cta{display:inline-flex;gap:14px;margin-top:34px;flex-wrap:wrap;justify-content:center}
   .btn{font:inherit;font-weight:600;border:0;cursor:pointer;text-decoration:none;padding:14px 28px;border-radius:99px;transition:transform .2s,box-shadow .2s}
@@ -148,16 +154,11 @@
 </head>
 <body>
 
-<!-- Shared SVG art: blue-to-green ribbon + logo orb -->
+<!-- Shared SVG art: blue-to-green ribbon -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <linearGradient id="gb" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1b4fd8"/><stop offset=".55" stop-color="#2f9bff"/><stop offset="1" stop-color="#22d3d0"/></linearGradient>
     <linearGradient id="gg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#16a085"/><stop offset=".6" stop-color="#5fd35a"/><stop offset="1" stop-color="#c6f56b"/></linearGradient>
-    <symbol id="orb" viewBox="0 0 100 100"><clipPath id="oc"><circle cx="50" cy="50" r="48"/></clipPath>
-      <g clip-path="url(#oc)"><rect width="100" height="100" fill="#0b2a6f"/>
-        <path d="M-5 60C20 20 55 10 105 25L105 -5L-5 -5Z" fill="url(#gb)"/>
-        <path d="M-5 105L-5 62C25 70 60 40 105 38L105 105Z" fill="url(#gg)"/>
-        <path d="M-5 58C30 66 62 34 105 30" stroke="#fff" stroke-width="3" fill="none" opacity=".85"/></g></symbol>
     <symbol id="ribbon" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
       <path d="M20 250C120 230 190 170 250 110C290 70 330 50 385 30C340 80 320 130 270 170C200 225 110 250 20 250Z" fill="url(#gb)" opacity=".95"/>
       <path d="M10 215C110 225 200 190 280 120C320 85 350 70 390 55C350 110 320 160 250 205C170 255 80 240 10 215Z" fill="url(#gg)" opacity=".9"/>
@@ -169,9 +170,10 @@
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="brand" href="#top"><svg><use href="#orb"/></svg>NAYARA ENERGY</a>
+    <a class="brand" href="#top"><i class="dot"></i>TEAM OFFSITE</a>
     <nav><a href="#programme">Programme</a><a href="#purpose">Our Purpose</a></nav>
   </div>
+  <div class="prog" id="prog"></div>
 </header>
 
 <main id="top">
@@ -179,7 +181,7 @@
   <div class="beams"><i class="beam"></i><i class="beam"></i><i class="beam"></i><i class="beam"></i><i class="beam"></i></div>
   <div class="dots"></div>
   <div class="wrap stage-inner">
-    <div class="logo-big"><svg><use href="#orb"/></svg><b>NAYARA</b><small>ENERGY</small></div>
+    <div class="badge"><i></i>TEAM OFFSITE · LONAVALA<i></i></div>
     <div class="rig">
       <div class="side"><svg><use href="#ribbon"/></svg></div>
       <div class="screen" id="screen">
@@ -196,7 +198,7 @@
 
 <section id="programme">
   <div class="wrap">
-    <div class="head">
+    <div class="head rv">
       <div><span class="kicker">THE PROGRAMME</span><h2>Two days, one direction</h2><p class="lead">A purposeful mix of strategy, engagement and downtime. Mark sessions complete and the spotlight moves on.</p></div>
       <div class="tabs" role="tablist">
         <button class="tab on" role="tab" data-day="1">Day 1 · Business &amp; Engagement</button>
@@ -207,7 +209,7 @@
       <button class="chip on" data-f="all">All</button><button class="chip" data-f="business">Business</button>
       <button class="chip" data-f="engage">Engagement</button><button class="chip" data-f="food">Meals &amp; Breaks</button><button class="chip" data-f="leisure">Leisure</button>
     </div>
-    <div class="layout">
+    <div class="layout rv">
       <div class="tl" id="tl"></div>
       <aside>
         <div class="box"><h3>ENERGY CHARGED</h3>
@@ -224,13 +226,13 @@
     <span class="kicker">POWERED BY PURPOSE</span>
     <h2>Energising India, one team at a time</h2>
     <p class="lead">Nayara Energy is an Indian downstream oil and petrochemicals company operating the Vadinar refinery in Gujarat and a nationwide retail fuel network. This offsite carries that same drive into how we work together.</p>
-    <div class="stats">
-      <div class="stat"><b data-n="20" data-s=" MTPA">0</b><span>Vadinar refinery capacity</span></div>
+    <div class="stats rv">
+      <div class="stat"><b data-n="20" data-s=" MMTPA">0</b><span>Vadinar refinery capacity</span></div>
       <div class="stat"><b data-n="2" data-s=" days">0</b><span>Of learning and connection</span></div>
       <div class="stat"><b data-n="13" data-s=" sessions">0</b><span>Packed into Day 1</span></div>
       <div class="stat"><b data-n="1" data-s=" team">0</b><span>One shared direction</span></div>
     </div>
-    <div class="flips">
+    <div class="flips rv">
       <button class="flip"><div class="face front"><small>Tap to flip</small><h4>Navigate</h4></div><div class="face back">Read the landscape, set a clear course and keep our eyes on the destination.</div></button>
       <button class="flip"><div class="face front"><small>Tap to flip</small><h4>Adapt</h4></div><div class="face back">Markets shift. We stay flexible, learn fast and turn change into advantage.</div></button>
       <button class="flip"><div class="face front"><small>Tap to flip</small><h4>Thrive</h4></div><div class="face back">Resilient teams create opportunity and grow stronger together.</div></button>
@@ -242,6 +244,7 @@
 <footer><b>Move forward. Move together.</b>Nayara Energy Team Offsite · Della Resort, Lonavala</footer>
 
 <script>
+document.documentElement.classList.add("js");
 const DATA={
 1:[["12:00 – 1:00 PM","Arrival & Check-in","leisure","Settle in, collect your room keys and meet your colleagues."],
 ["1:00 – 2:00 PM","Lunch","food","Join the team for a relaxed buffet lunch."],
@@ -296,8 +299,17 @@ $$(".tab").forEach(b=>b.onclick=()=>{$$(".tab").forEach(t=>t.classList.remove("o
 $("#chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;$$(".chip").forEach(x=>x.classList.remove("on"));b.classList.add("on");filter=b.dataset.f;applyFilter()};
 $$(".flip").forEach(f=>f.onclick=()=>f.classList.toggle("on"));
 
-// nav background on scroll
-const nav=$("#nav");addEventListener("scroll",()=>nav.classList.toggle("solid",scrollY>40),{passive:true});
+// nav background + scroll progress
+const nav=$("#nav"),prog=$("#prog");
+function onScroll(){nav.classList.toggle("solid",scrollY>40);const h=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${h>0?Math.min(1,scrollY/h):0})`}
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+// highlight the nav link of the section in view
+const links=$$(".nav nav a");
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
+$$("#programme,#purpose").forEach(x=>so.observe(x));
+// fade sections up as they come into view
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");ro.unobserve(e.target)}}),{threshold:.12});
+$$(".rv").forEach(x=>ro.observe(x));
 // ribbon parallax following the pointer
 const scr=$("#screen"),art=$("#art");
 scr.addEventListener("pointermove",e=>{const r=scr.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;art.style.transform=`translate(${x*26}px,${y*18}px) scale(1.04)`});
